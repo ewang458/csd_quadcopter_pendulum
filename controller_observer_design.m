@@ -84,8 +84,8 @@ disp(rank_obsv);
 %R = diag([1.74, 5460, 3.09, 1310]); % delta_u_T, u_phi, u_theta, u_psi
 
 % "optimal"
-Q = diag([44.44   44.44   47.79   3.607   3.607   50.28   7.335   7.335    26.3 0.08601   0.172  0.5304   60.61    6678]);
-R = diag([1.99   563 5.567  1310]);
+Q = diag([44.44  44.44  47.79  3.607  3.607  50.28  7.335  7.335  26.3  0.08601  0.172  0.5304  60.61  6678]);
+R = diag([1.99  563  5.567  1310]);
 
 K = lqr(A_sys, B_sys, Q, R);
 
@@ -105,13 +105,11 @@ D_aug = [D_sys, zeros(6, 14)];
 R_obs = 0.01 * eye(6);
 
 %"optimal"
-Q_obs = diag([16.63 16.63 16.63 166.3 16.63 16.63 16.63 16.63 16.63 16.63 166.3 16.63 498.9 665.2]);
+Q_obs = diag([16.63  16.63  16.63  166.3  16.63  16.63  16.63  16.63  16.63  16.63  166.3  16.63  498.9  665.2]);
 
 sys_augmented = ss(A_sys, B_aug, C_sys, D_aug);
+[kalmf_linear, L_obs, P_linear] = kalman(sys_augmented, Q_obs, R_obs, [], 1:6, 1:4);
 
-sensors = 1:6;
-known_inputs = 1:4;
-[kalmf_linear, L_obs, P_linear] = kalman(sys_augmented, Q_obs, R_obs, [], sensors, known_inputs);
 %% check
 cl_ctrl_poles_c = eig(A_sys - B_sys * K);
 cl_obs_poles_c  = eig(A_sys - L_obs * C_sys);
@@ -148,8 +146,6 @@ B_d = sys_d.B;
 C_d = sys_d.C;
 D_d = sys_d.D;
 
-sys_cl_c = ss(A_sys - B_sys * K, B_sys, C_sys, D_sys);
-sys_cl_d = c2d(sys_cl_c, Ts, 'zoh');
 K_discrete = dlqr(A_d,B_d,Q*Ts,R*Ts);
 
 G_d = eye(14);

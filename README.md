@@ -7,4 +7,3 @@ RUNNING INSTRUCTIONS:
 3. Run the setup.m script.
 4. Run simulation in drone.slx, if you want to change the waypoints you need to edit the waypoint subsystem within the subsystem function block.
 5. Run simulation script with dronePendulumSimulation(out.states, out.t, p) or dronePendulumSimulation2(out.states, out.t, p)
-

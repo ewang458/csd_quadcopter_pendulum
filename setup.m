@@ -20,9 +20,9 @@ k_D = 0.25; %kg/s
 M = m+m_p;
 
 %% waypoints
-wps0 = [2  3  6  7   9  3  4  5;
-        5  1  10  9   6  5  8  7;
-        8  5  3  10  5  4  10  3];
+wps0 = [8  7  5  3  8  3  6  9;
+        3  9  1  8  2  2  5  6;
+        5  10 1  3  9  3  4  5];
 
 %% p params
 p.L   = 0.243;
@@ -80,6 +80,7 @@ end
 D_sys = zeros(6, 4);
 
 %% LQR for linearized controller design, kalman for observer
+
 
 Q = diag([44.44  44.44  47.79  3.607  3.607  50.28  7.335  7.335  26.3  0.08601  0.172  0.5304  60.61  6678]);
 R = diag([1.99  563  5.567  1310]);
